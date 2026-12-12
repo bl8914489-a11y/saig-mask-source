@@ -1,4 +1,4 @@
-# Large artefacts (kept out of git; see docs/DATA.md)
+# Large artefacts (videos and model files are released separately; see docs/DATA.md)
 *.tgz
 *.tar.gz
 *.zip
@@ -6,7 +6,7 @@
 *.pt
 *.pth
 *.safetensors
-*.npy
+*.npz
 
 # Model weights / caches
 CogVideoX-5b/
@@ -16,8 +16,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Logs
-logs/
+# Local run output
+out/
+out_figs/
 *.log
 
 # Editor / OS

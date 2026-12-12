@@ -1,0 +1,43 @@
+{
+ "name": "SAIG FREEZE_v3 (reviewer round: second backbone, gate metric only)",
+ "frozen_on": "2026-12-11, before any Wan result was computed",
+ "purpose": "Test whether the v1 negative result (first-frame attention mass does not localize the edit target better than a centred prior) holds on a second video diffusion backbone, across all layers, several noise levels and two read-out families (self-attention mass; text cross-attention to the subject noun, the mask source used by FlowDirector). Gate metric only; no video is edited.",
+ "unchanged_from_v1": "All v1 thresholds and all published CogVideoX numbers stay as they are.",
+ "backbone": "Wan2.1-T2V-1.3B, diffusers format (Wan-AI/Wan2.1-T2V-1.3B-Diffusers), diffusers 0.35.2, bf16, one A800-80GB",
+ "sets": {
+  "main": ["bear", "camel", "cows", "dog", "elephant", "flamingo", "goat", "rhino"],
+  "offcentre": ["soccerball", "car-turn", "rollerblade", "crossing", "soapbox", "drift-chicane", "horsejump-high", "paragliding"]
+ },
+ "input": "DAVIS-2017 trainval 480p JPEG frames 00000..N-1, N = largest 4k+1 <= min(49, sequence length) (49 frames = 13 latent frames as in v1); each frame resized to 832x480 (bicubic), scaled to [-1, 1]",
+ "latent": "Wan VAE encode, argmax (posterior mean), normalized (z - latents_mean) / latents_std as in WanVideoToVideoPipeline",
+ "noise": "x_sigma = (1 - sigma) * x0 + sigma * eps; eps ~ N(0, I) drawn once per sequence with torch.Generator seed 20261121; timestep passed to the transformer = 1000 * sigma",
+ "where": {
+  "layers": "all 30 transformer blocks (0..29), plus the mean of blocks {2,3} as the direct analogue of the v1 gate",
+  "sigmas": [0.9, 0.7, 0.5, 0.3]
+ },
+ "how": {
+  "R1_mass_U": "self-attention (attn1, after q/k RMSNorm and RoPE): for each video query, softmax over all video keys, mass on the keys of latent frame 0; head mean; mean over latent frames; empty prompt",
+  "R1_mass_C": "same, prompt 'a <noun>'",
+  "R2_text_C": "cross-attention (attn2) with prompt 'a <noun>': for each video query, softmax over all 512 text keys (as the model computes it), summed over the token positions of <noun> (all tokens after those of 'a', excluding EOS); head mean; mean over latent frames"
+ },
+ "nouns": {
+  "bear": "bear", "camel": "camel", "cows": "cow", "dog": "dog", "elephant": "elephant", "flamingo": "flamingo", "goat": "goat", "rhino": "rhino",
+  "soccerball": "soccer ball", "car-turn": "car", "rollerblade": "person", "crossing": "person", "soapbox": "soapbox", "drift-chicane": "car", "horsejump-high": "horse", "paragliding": "paraglider"
+ },
+ "ground_truth": "DAVIS first-frame annotation, union of all objects, full frame resized to 60x104 NEAREST",
+ "grid": "AUROC on 60x104 (30x52 token map repeated x2), Mann-Whitney with tie averaging (same code as v1)",
+ "priors": {
+  "centred": "Gaussian sigma = 0.25 on [-1,1]^2 coordinates of the 60x104 grid (v1 definition)"
+ },
+ "mask_construction_check": "for every cell, binary mask = map > its own mean (FlowDirector's thresholding rule); IoU with ground truth, compared with the centred prior thresholded the same way",
+ "decision_rule": {
+  "primary_cell": "R1_mass_U, blocks {2,3} mean, sigma 0.9: reported as the direct analogue of the v1 gate",
+  "selection": "rank all (sigma, layer, read-out) cells by mean AUROC on the main set (n = 8)",
+  "pass_main": "best cell: mean AUROC >= 0.75 AND mean margin vs centred prior >= +0.05 (v1 lines)",
+  "confirmation": "the selected cell, unchanged, on the off-centre set (n = 8): mean margin vs centred prior >= +0.05 and mean AUROC >= 0.75",
+  "outcome_A": "no cell passes main, or the selected cell fails confirmation -> the negative result also holds on Wan2.1 within this grid",
+  "outcome_B": "selected cell passes both -> on Wan2.1 an attention read-out does select the target; reported as a limit of the v1 claim",
+  "intervals": "sequence-paired bootstrap of the mean margin, B = 20000, seed 20261121"
+ },
+ "honesty": "Every cell is reported; nothing is dropped after seeing results. Runs that fail are reported as failed."
+}

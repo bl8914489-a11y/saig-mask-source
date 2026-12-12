@@ -1,45 +1,48 @@
-# Artefact bundle (distributed separately)
+# Video bundle (released separately)
 
-The repository ships code and measurement tables only. The heavy artefacts live in one archive:
+The repository holds code, protocols, logs, result tables and the g_id arrays (`gid/`).
+Rendered videos and the Wan2.1 attention maps are too large for git and are attached to the
+GitHub release `v2.0` (and archived with it on Zenodo) as one archive:
 
 | Item | Value |
 |---|---|
-| File | `saig_results.tgz` |
-| Size | 45.7 MB |
-| SHA256 | `1cf07ae1221bf72675555c85f14ad55167156431fe3d264545b9a6ed77e5b9bc` |
-| Contents | 39 rendered videos, 17 `.npy` (g_id arrays and gate maps), 13 `.csv`, 39 per-run logs |
+| File | `saig_results_v2.0.tgz` |
+| Size | 70,055,703 bytes (70.1 MB) |
+| SHA-256 | `b8fe587adf1ef66cb2e184d715b69a5ffc58674d443e8f8ed248cf935c7d681c` |
 
-## What is inside
+## Contents (exact)
 
 ```
-output/     39 videos
-            b0_<seq>.mp4                 B0 arm (external mask), 8 sequences
-            b1_<seq>.mp4                 B1-gate arm
-            b1c_<seq>.mp4                B1-centre arm
-            b1m_<seq>.mp4                middle-frame gate (3 sequences)
-            b1a0.3_<seq>.mp4, b1a0.7_<seq>.mp4   alpha sweep (3 sequences)
-            m5_nomask_<seq>.mp4          control arm: no mask
-            m6_gtmask_<seq>.mp4          control arm: ground-truth mask
-            m3_refine_<seq>.mp4          control arm: boundary-refined mask
-saig_out/   8 x *_gid.npy       per-frame attention mass, (13, 1350)
-masks/      9 x gid_*.npy       gate maps at 60x90 (+ gid_center.npy, gid_mid_*.npy)
-logs/       runlog_b0.csv, runlog_b1.csv, per-run logs, AUROC and metric tables
+saig_results_v2.0/
+  SHA256SUMS                    SHA-256 of every file below
+  output/   32 videos (CogVideoX-5b + FADE, main runs, 8 sequences:
+                       bear camel cows dog elephant flamingo goat rhino)
+            b0_<seq>.mp4          B0, external mask, object edit      (8)
+            b2_<seq>_style.mp4    B0, external mask, style edit       (8)
+            b1_<seq>.mp4          B1-gate, attention gate             (8)
+            b1c_<seq>.mp4         B1-center, centered Gaussian prior  (8)
+  saig_out/  8 x <seq>_gid.npy     g_id, 13 x 1350 (same as gid/saig_out/ in the repository)
+  masks/     9 x gid_<seq>.npy     60 x 90 gate maps incl. gid_center.npy (same as gid/masks/)
+  metrics/  10 csv                per-sequence ID-S / Sem-T of the three arms and the gate-metric table
+                                  (metrics_<seq>.csv, metrics_all.csv, auroc_gid.csv)
+  wan_maps/ 16 x <seq>_maps.npz   Wan2.1-T2V-1.3B read-out maps of the 16 sequences (Table 13)
 ```
 
-## Where to put it
+Videos of the revision arms (middle-frame gate, M3/M5/M6, seed repeats, bear rerun) are not in the
+bundle; their per-video metrics are in `data/` and `data/posthoc/`, and they can be regenerated with
+`code/control_arms/` and `code/seed_repeat/`.
 
-Two options, both acceptable for the Data Availability statement:
+The earlier bundle attached to release v1.5.1 (`saig_results.tgz`) is superseded by this one.
 
-**Option A — GitHub release (fastest).** Create a release tagged `v1.5` and attach the `.tgz`. The statement then reads:
+## Check
 
-> The artefact bundle (45.7 MB, SHA256 `1cf07ae1…`) is attached to release v1.5 of the repository at https://github.com/<user>/<repo>, together with the analysis scripts.
+```bash
+sha256sum saig_results_v2.0.tgz
+tar xzf saig_results_v2.0.tgz && cd saig_results_v2.0 && sha256sum -c SHA256SUMS
+```
 
-**Option B — Zenodo DOI (recommended for a journal).** Upload the `.tgz` (plus this repository as a zip) to Zenodo, get a DOI, and cite it:
+## License note
 
-> The artefact bundle and code are archived at https://doi.org/10.5281/zenodo.<id> (45.7 MB, SHA256 `1cf07ae1…`).
-
-Whichever option you choose, keep the SHA256 in the statement — it is what lets a reader confirm they have the same files the paper used.
-
-## Licence note
-
-The bundle contains frames and videos derived from DAVIS 2017. DAVIS is released for research use; redistributing derived videos for reproducibility is customary, but the dataset licence still applies to any reuse of the underlying footage. Do not re-license the videos.
+The videos are derived from DAVIS-2017 and are provided for reproducibility only. The DAVIS terms of
+use continue to apply to any reuse of the underlying footage; the videos are not relicensed by the MIT
+license of this repository.

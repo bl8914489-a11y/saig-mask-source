@@ -1,41 +1,38 @@
 Third-party notices
 ===================
 
-This repository is released under the MIT licence (see LICENSE). It builds on,
-and patches code from, the following MIT-licensed projects:
+This repository is released under the MIT license (see LICENSE). It patches, but
+does not redistribute, code from the following projects.
 
-1. FADE — Frequency-Aware Diffusion Model Factorization for Video Editing
-   https://github.com/EternalEvan/FADE
-   MIT License, Copyright (c) 2025 Yixuan
-   Files derived from FADE: scripts/patch_fade_saig.py, scripts/patch_fade_saig_v2.py,
-   scripts/patch_guider_saig_gate.py, scripts/apply_saig_patches.py,
-   scripts/export_gid.py, scripts/export_gid_v3.py, scripts/export_gid_v4.py,
-   scripts/cap_qk.py, scripts/diag_gid.py, scripts/probe_hook.py
+1. FADE: Frequency-Aware Diffusion model factorization for video Editing
+   https://github.com/EternalEvan/FADE (MIT License), used at commit
+   28203df998fb2803ebb662d3dc10f266d27be1dd.
+   Files that contain or modify FADE code:
+     code/fade_patch/fade_diff.patch
+     code/fade_patch/patch_fade_saig.py
+     code/fade_patch/patch_guider_saig_gate.py
+     code/fade_patch/apply_saig_patches.py
+     code/gid/export_gid.py
+     code/gid/capture_qk.py
+     code/gid/cap_all_layers.py
+     code/seed_repeat/inv_r2.py (wraps FADE's ddim_inversion.py)
 
-2. HybridGL
-   https://github.com/fhgyuanshen/HybridGL
-   Files derived from HybridGL: the patched sampling helpers referenced in
-   docs/REPRODUCE.md (the patches are applied by the scripts above; no unmodified
-   third-party source is redistributed here).
+2. Segment Anything (SAM), https://github.com/facebookresearch/segment-anything
+   Apache License 2.0. Used by FADE as an installed dependency; no source redistributed.
 
-3. Segment Anything (SAM)
-   https://github.com/facebookresearch/segment-anything
-   Apache License 2.0. Used as an installed dependency; no source redistributed.
+3. Wan2.1-T2V-1.3B (Diffusers release), https://github.com/Wan-Video/Wan2.1
+   Apache License 2.0. Loaded through diffusers by code/wan/wan_gate.py; no weights
+   redistributed.
 
-Datasets
---------
+Models
+------
+CogVideoX-5b, Wan2.1-T2V-1.3B, DINOv2, CLIP and the SAM ViT-H checkpoint are not
+redistributed. Download them from their official sources (docs/REPRODUCE.md).
 
-This study uses the publicly released DAVIS 2017 and YouTube-VOS datasets.
-No raw dataset footage is redistributed in this repository.
-
-The separately released artefact bundle (release v1.5.1, saig_results.tgz)
-contains videos derived from DAVIS 2017. DAVIS is released for research use;
-the derived videos are redistributed for reproducibility only, and the dataset
-licence continues to apply to any reuse of the underlying footage. The bundle is
-not relicensed by the MIT licence of this repository.
-
-Model weights
--------------
-
-CogVideoX-5b and the SAM ViT-H checkpoint are not redistributed. Download them
-from their official sources as described in docs/REPRODUCE.md.
+Dataset
+-------
+The study uses the 480p release of DAVIS-2017 (https://davischallenge.org) only.
+No raw footage is included in this repository. The separately released video bundle
+(docs/DATA.md) contains videos derived from DAVIS-2017; they are provided for
+reproducibility only, the DAVIS terms of use continue to apply, and the bundle is not
+relicensed by the MIT license of this repository.

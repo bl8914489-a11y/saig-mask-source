@@ -1,0 +1,116 @@
+diff --git a/diffusion_core/guiders/guidance_editing_cogvideo.py b/diffusion_core/guiders/guidance_editing_cogvideo.py
+index 341ec71..6d5536c 100644
+--- a/diffusion_core/guiders/guidance_editing_cogvideo.py
++++ b/diffusion_core/guiders/guidance_editing_cogvideo.py
+@@ -213,7 +213,17 @@ class GuidanceEditing:
+                 item = torch.tensor(item/255)
+                 mask[i] = item
+             
+-            mask = mask.bool()
++            _saig_gid = __import__('os').environ.get('SAIG_GID', '')
++            if _saig_gid:
++                import numpy as _snp
++                _g = _snp.load(_saig_gid).astype('float32').clip(0.0, 1.0)
++                _gt = torch.from_numpy(_g).to(device=mask.device, dtype=mask.dtype)
++                _gt = _gt.unsqueeze(0).expand(mask.shape[0], -1, -1)
++                mask = mask * (1.0 - 0.5 * _gt)
++                print("SAIG_GATE_APPLIED", _saig_gid, "mean=%.4f" % float(mask.mean()),
++                      flush=True)
++            else:
++                mask = mask.bool()
+             #mask = mask.float()
+             
+             
+@@ -459,7 +469,7 @@ class GuidanceEditing:
+         
+ 
+         image_rotary_emb = (
+-            self.model._prepare_rotary_positional_embeddings(480, 720, 3, self.device)
++            self.model._prepare_rotary_positional_embeddings(480, 720, self.inv_latents[0].shape[1], self.device)
+             if self.model.transformer.config.use_rotary_positional_embeddings
+             else None
+         )
+diff --git a/diffusion_core/guiders/opt_guiders_cogvideo.py b/diffusion_core/guiders/opt_guiders_cogvideo.py
+index 114e361..6d715fe 100644
+--- a/diffusion_core/guiders/opt_guiders_cogvideo.py
++++ b/diffusion_core/guiders/opt_guiders_cogvideo.py
+@@ -1,3 +1,5 @@
++SAIG_SINK = []
++
+ import torch
+ from typing import Optional
+ 
+@@ -486,6 +488,13 @@ class SelfAttnMapL2withAppearanceEnergyGuiderSD3(BaseGuider):
+                 key = key.view(batch_size, -1, self.heads, head_dim).transpose(1, 2)
+                 value = value.view(batch_size, -1, self.heads, head_dim).transpose(1, 2)
+ 
++                try:
++                    if __import__('os').environ.get('SAIG_CAPTURE') == '1':
++                        SAIG_SINK.append((self._saig_layer,
++                                            query.detach().cpu().half(),
++                                            key.detach().cpu().half()))
++                except Exception as _e:
++                    print('SAIG_ERR', type(_e).__name__, str(_e)[:100], flush=True)
+                 hidden_states = F.scaled_dot_product_attention(query, key, value, dropout_p=0.0, is_causal=False) #[1,24,4250,64]
+                 hidden_states = hidden_states.transpose(1, 2).reshape(batch_size, -1, self.heads * head_dim)
+                 hidden_states = hidden_states.to(query.dtype) #[1,4250,1536]
+@@ -807,6 +816,13 @@ class SelfAttnMapL2withAppearanceEnergyGuiderCogVideoFilter(BaseGuider):
+                         key[:, :, text_seq_length:] = apply_rotary_emb(key[:, :, text_seq_length:], image_rotary_emb)
+                 
+                 
++                try:
++                    if __import__('os').environ.get('SAIG_CAPTURE') == '1':
++                        SAIG_SINK.append((self._saig_layer,
++                                            query.detach().cpu().half(),
++                                            key.detach().cpu().half()))
++                except Exception as _e:
++                    print('SAIG_ERR', type(_e).__name__, str(_e)[:100], flush=True)
+                 hidden_states = F.scaled_dot_product_attention(
+                     query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
+                 )
+@@ -838,7 +854,8 @@ class SelfAttnMapL2withAppearanceEnergyGuiderCogVideoFilter(BaseGuider):
+                 
+                 tensor_fft_low_freq = torch.fft.ifftshift(tensor_fft_low_freq, dim=(2, 3))
+                 tensor_output = torch.fft.ifft2(tensor_fft_low_freq, dim=(2, 3)).real
+-                guider_self.output[f"self"].append(tensor_output)
++                if os.environ.get("SAIG_ALL_LAYERS") != "1" or getattr(self, "_saig_layer", 0) < 4:
++                    guider_self.output[f"self"].append(tensor_output)
+                               
+                 return hidden_states, encoder_hidden_states
+             return patched_forward
+@@ -862,7 +879,7 @@ class SelfAttnMapL2withAppearanceEnergyGuiderCogVideoFilter(BaseGuider):
+         sub_nets = model.transformer.named_children()
+         for name, net in sub_nets:
+             if "transformer_blocks" in name:
+-                register_attn(net, [0,2])
++                register_attn(net, [0, 21 if os.environ.get("SAIG_ALL_LAYERS") == "1" else 2])
+ 
+         def hook_fn(module, input, output):
+             guider_self.output["features"] = output
+diff --git a/edit.py b/edit.py
+index 4924945..16be012 100644
+--- a/edit.py
++++ b/edit.py
+@@ -69,6 +69,12 @@ def main(args):
+     use_deterministic()
+ 
+     pipe = CogVideoXPipeline.from_pretrained(args.model_path, torch_dtype=args.dtype).to(args.device)
++    pipe.enable_model_cpu_offload()
++    try:
++        for _i, _b in enumerate(pipe.transformer.transformer_blocks):
++            _b.attn1._saig_layer = _i
++    except Exception as _e:
++        print('SAIG_TAG_ERR', type(_e).__name__, str(_e)[:100], flush=True)
+     pipe.scheduler.set_timesteps(num_inference_steps=args.num_inference_steps, device=args.device)
+     
+     
+diff --git a/edit_pipeline.sh b/edit_pipeline.sh
+index e878b45..9f9b84c 100644
+--- a/edit_pipeline.sh
++++ b/edit_pipeline.sh
+@@ -1,4 +1,4 @@
+-model_path="zai-org/CogVideoX-5b"
++model_path="<MODEL>/CogVideoX-5b"
+ init_prompt="A brown bear walking slowly along a rocky enclosure in a zoo-like setting. The bear's thick fur has a rich, earthy tone that contrasts against the stone walls and rugged rocks surrounding it. Each frame captures a slight change in the bear's posture as it moves forward, suggesting a calm, natural pace. Sunlight filters through, casting soft shadows and highlighting the textures of the bear's fur and the surrounding rocks. The scene has a serene, almost contemplative quality, focusing on the bear's graceful movements and the peaceful atmosphere of its enclosure."
+ edit_prompt="A panda walking slowly along a rocky enclosure in a zoo-like setting. The panda's black-and-white fur stands out against the stone walls and rugged rocks around it, creating a striking contrast. Each frame shows a subtle shift in the panda's posture as it moves forward at a calm, deliberate pace. Sunlight filters through, casting gentle shadows and illuminating the textures of the panda's fur and the surrounding rocks. The scene feels serene and tranquil, emphasizing the panda's gentle movements and the peaceful atmosphere of its naturalistic enclosure."
+ input_video_path="input/bear.mp4"

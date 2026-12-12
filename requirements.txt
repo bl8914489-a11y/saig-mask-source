@@ -1,5 +1,7 @@
 # Environment that produced the published numbers.
-# Tested on: Ubuntu 22.04, NVIDIA A100-80G / H20-96G / A800-80G, driver 595.71.05.
+# Tested on: Ubuntu 22.04, NVIDIA A100-SXM4-80GB (main runs) and A800-SXM4-80GB (revision runs), driver 595.71.05.
+# Exact package list of the A800 runs: logs/pip_freeze.txt. The Wan2.1 read-out (code/wan/) uses its own
+# environment (torch 2.13.0+cu132, diffusers 0.35.2; logs/wan/env.txt).
 # torch 2.5.1+cu124 requires sm_80/sm_90; Blackwell (sm_120) is NOT supported by this build.
 
 diffusers==0.31.0
@@ -10,6 +12,8 @@ torch==2.5.1
 torchvision==0.20.1
 torchaudio==2.5.1
 numpy==1.26.0
+timm==1.0.31
+Pillow==11.3.0
 sentencepiece==0.2.0
 SwissArmyTransformer==0.4.12
 imageio==2.35.1

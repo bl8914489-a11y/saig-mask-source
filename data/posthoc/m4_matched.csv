@@ -1,0 +1,7 @@
+seq,variant,auroc,n_layers
+camel,ref=frame0,0.5798,4
+camel,ref=same-frame (distance 0),0.6421,4
+dog,ref=frame0,0.4726,4
+dog,ref=same-frame (distance 0),0.6056,4
+flamingo,ref=frame0,0.5641,4
+flamingo,ref=same-frame (distance 0),0.6613,4
