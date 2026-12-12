@@ -2,7 +2,8 @@
 
 The repository holds code, protocols, logs, result tables and the g_id arrays (`gid/`).
 Rendered videos and the Wan2.1 attention maps are too large for git and are attached to the
-GitHub release `v2.0` (and archived with it on Zenodo) as one archive:
+GitHub release `v2.0` as one archive. The Zenodo record of release v2.0 archives the repository
+itself; the archive below is checked by its SHA-256:
 
 | Item | Value |
 |---|---|
