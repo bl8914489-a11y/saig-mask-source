@@ -1,5 +1,7 @@
 # SAIG: code and result package
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115640.svg)](https://doi.org/10.5281/zenodo.25115640)
+
 Code, frozen protocols, per-run logs and per-sequence numbers for the paper
 
 > **Early-layer first-frame attention mass does not select the edit target in FADE: a controlled mask-provenance study of training-free video editing with a positional-prior control**
@@ -58,7 +60,7 @@ Experiments use the 480p release of DAVIS-2017 (https://davischallenge.org) only
 
 ## Citation
 
-See `CITATION.cff`. Please cite the archived version (Zenodo DOI given on the release page).
+See `CITATION.cff`. Please cite the archived version: https://doi.org/10.5281/zenodo.25115640 (release v2.0).
 
 ## License
 

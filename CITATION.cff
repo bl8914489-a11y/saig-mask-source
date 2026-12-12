@@ -9,6 +9,7 @@ abstract: >-
   shifted copies. A second backbone (Wan2.1-T2V-1.3B) is read out under a second frozen protocol.
   A GPU-free script recomputes the reported numbers.
 version: "2.0"
+doi: "10.5281/zenodo.25115640"
 date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/bl8914489-a11y/saig-mask-source"
