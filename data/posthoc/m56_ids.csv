@@ -1,0 +1,10 @@
+seq,arm,video,ID_S,Sem_T,cropCLIP,net_change,inside,outside,n_idS
+camel,m5_nomask,<FADE>/output/m5_nomask_camel.mp4,0.038106,0.281669,0.273056,6.069762,52.170216,46.100454,13
+camel,m6_gtmask,<FADE>/output/m6_gtmask_camel.mp4,0.380292,0.307883,0.304948,21.465766,33.669657,12.20389,13
+camel,m3_refine,<FADE>/output/m3_refine_camel.mp4,0.142793,0.306785,0.302296,24.586477,38.694894,14.108417,13
+dog,m5_nomask,<FADE>/output/m5_nomask_dog.mp4,0.010605,0.264799,0.253914,45.550829,165.03886,119.488031,13
+dog,m6_gtmask,<FADE>/output/m6_gtmask_dog.mp4,0.534642,0.259072,0.257292,8.201546,17.066209,8.864663,13
+dog,m3_refine,<FADE>/output/m3_refine_dog.mp4,0.500925,0.263342,0.25999,8.246451,17.245969,8.999518,13
+flamingo,m5_nomask,<FADE>/output/m5_nomask_flamingo.mp4,0.060833,0.304,0.297883,3.096809,56.827249,53.73044,13
+flamingo,m6_gtmask,<FADE>/output/m6_gtmask_flamingo.mp4,0.834505,0.260063,0.270724,12.540945,19.857673,7.316728,13
+flamingo,m3_refine,<FADE>/output/m3_refine_flamingo.mp4,0.743145,0.275235,0.282605,13.58041,21.470202,7.889792,13

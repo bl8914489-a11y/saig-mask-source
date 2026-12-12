@@ -1,0 +1,16 @@
+seq,seed,auroc_gid,auroc_centre_prior,margin,gid_file
+bear,orig,0.623053,0.809088,-0.186035,<FADE>/saig_out/bear49_gid.npy
+bear,orig,0.632896,0.809088,-0.176193,<FADE>/saig_out/bear_gid.npy
+camel,orig,0.572827,0.938298,-0.365471,<FADE>/saig_out/camel_gid.npy
+camel,1,0.568301,0.938298,-0.369997,<FADE>/saig_out/camel_s1_gid.npy
+camel,2,0.565996,0.938298,-0.372301,<FADE>/saig_out/camel_s2_gid.npy
+cows,orig,0.611824,0.962212,-0.350388,<FADE>/saig_out/cows_gid.npy
+dog,orig,0.541035,0.829308,-0.288273,<FADE>/saig_out/dog_gid.npy
+dog,1,0.557181,0.829308,-0.272127,<FADE>/saig_out/dog_s1_gid.npy
+dog,2,0.556221,0.829308,-0.273087,<FADE>/saig_out/dog_s2_gid.npy
+elephant,orig,0.635014,0.949436,-0.314423,<FADE>/saig_out/elephant_gid.npy
+flamingo,orig,0.59469,0.908826,-0.314136,<FADE>/saig_out/flamingo_gid.npy
+flamingo,1,0.604852,0.908826,-0.303974,<FADE>/saig_out/flamingo_s1_gid.npy
+flamingo,2,0.599581,0.908826,-0.309245,<FADE>/saig_out/flamingo_s2_gid.npy
+goat,orig,0.73153,0.952945,-0.221415,<FADE>/saig_out/goat_gid.npy
+rhino,orig,0.61681,0.965057,-0.348247,<FADE>/saig_out/rhino_gid.npy

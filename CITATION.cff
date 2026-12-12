@@ -1,31 +1,33 @@
 cff-version: 1.2.0
-message: "If you use this code or the released measurement tables, please cite the paper and this repository."
-title: "Where Should the Keep-Mask Come From? Code, measurement tables and artefact bundle"
+message: "If you use this code or the result tables, please cite the archived version of this repository."
+title: "SAIG: code and result package for \"Early-layer first-frame attention mass does not select the edit target in FADE\""
 abstract: >-
-  Analysis code and measurement tables for a controlled study of preservation-mask sources in
-  training-free video editing. The repository compares an external segmentation mask, a
-  self-attention-derived identity gate, and a parameter-free centred prior under an otherwise
-  identical pipeline, and ships a GPU-free script that recomputes every reported number.
-version: 1.5
-date-released: "2026-11-21"
+  Code, frozen protocols, per-run logs and per-sequence result tables for a controlled
+  mask-provenance study of training-free video editing. Only the preservation-mask source of
+  FADE (CogVideoX-5b) is replaced: an external referring-segmentation mask, a gate built from
+  early-layer first-frame attention mass, and a parameter-free centered Gaussian prior, also in
+  shifted copies. A second backbone (Wan2.1-T2V-1.3B) is read out under a second frozen protocol.
+  A GPU-free script recomputes the reported numbers.
+version: "2.0"
+date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/bl8914489-a11y/saig-mask-source"
 type: software
 keywords:
   - training-free video editing
   - preservation mask
-  - self-attention
+  - attention-derived mask
+  - positional prior
   - negative result
   - reproducibility
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    affiliation: "TODO"
-    orcid: "https://orcid.org/0000-0000-0000-0000"
-# When the paper is published, add a `preferred-citation:` block here, e.g.
-# preferred-citation:
-#   type: article
-#   title: "Where Should the Keep-Mask Come From? A Controlled Study of Mask Sources in Training-Free Video Editing"
-#   journal: "The Visual Computer"
-#   year: 2027
-#   doi: "10.1007/s00371-XXXXX"
+  - family-names: "Zhi"
+    given-names: "Kun"
+    affiliation: "Youngsan University"
+  - family-names: "Bao"
+    given-names: "Linchun"
+    affiliation: "Youngsan University"
+  - family-names: "Kim"
+    given-names: "Jin-whan"
+    affiliation: "Department of Computer Engineering, Youngsan University"
+    orcid: "https://orcid.org/0000-0002-1912-0657"

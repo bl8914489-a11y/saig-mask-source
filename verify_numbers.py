@@ -103,6 +103,50 @@ def main():
     chk(len(sen) == 4, "4 sensitivity variants")
     chk(abs(float(sen[0]["mean_auroc"]) - 0.6171) < 5e-4, "sensitivity baseline = 0.6171")
 
+    # ---- sign test and Wilcoxon on gate - centre ----
+    from math import comb
+    k = sum(1 for x in gain if x > 0); n = len(gain)
+    p1 = sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n
+    chk(abs(p1 - 0.035) < 1e-3 and abs(2 * p1 - 0.070) < 1e-3, "sign test 7/8: one-sided p = 0.035, two-sided p = 0.070")
+    ranks = sorted(range(n), key=lambda i: abs(gain[i]))
+    wminus = sum(r + 1 for r, i in enumerate(ranks) if gain[i] < 0)
+    cnt = sum(1 for m_ in range(2 ** n) if sum(r + 1 for r in range(n) if m_ >> r & 1) <= wminus)
+    chk(wminus == 1 and abs(2 * cnt / 2 ** n - 0.016) < 1e-3, "exact Wilcoxon W- = %d, two-sided p = %.4f" % (wminus, 2 * cnt / 2 ** n))
+
+    # ---- revision: prior tracks subject position (Table 14, Fig. 11a) ----
+    pp = rows(os.path.join("posthoc", "prior_position.csv"))
+    xo = [float(r["centroid_offset_px"]) for r in pp]; yo = [float(r["auroc_centered_prior"]) for r in pp]
+    mx, my = statistics.mean(xo), statistics.mean(yo)
+    sxy = sum((a - mx) * (b - my) for a, b in zip(xo, yo)); sxx = sum((a - mx) ** 2 for a in xo); syy = sum((b - my) ** 2 for b in yo)
+    r_ = sxy / (sxx * syy) ** 0.5
+    chk(abs(r_ + 0.987) < 1e-3, "prior AUROC vs offset: r = -0.987 (got %.3f)" % r_)
+    chk(abs(sxy / sxx + 0.011) < 1e-3, "slope -0.011 AUROC per px (got %.4f)" % (sxy / sxx))
+
+    # ---- revision: net change by arm (Table 16, Fig. 12) ----
+    nc = rows(os.path.join("posthoc", "netchange_A.csv"))
+    per_seq = {}
+    for r in nc:
+        per_seq.setdefault(r["arm"], {}).setdefault(r["seq"], []).append(float(r["net"]))
+    netm = {a: statistics.mean(statistics.mean(v) for v in d.values()) for a, d in per_seq.items()}
+    chk(abs(netm["B0"] - 15.7) < 0.05 and abs(netm["gate"] - 1.6) < 0.05 and abs(netm["centre"] - 3.6) < 0.05,
+        "net change B0 / gate / centre = 15.7 / 1.6 / 3.6 (got %.2f / %.2f / %.2f)" % (netm["B0"], netm["gate"], netm["centre"]))
+
+    # ---- revision: ground-truth mask on camel, same machine and inversion (Table 12) ----
+    r2 = {(r["seq"], r["arm"], r["seed"]): r for r in rows(os.path.join("posthoc", "r2_metrics.csv"))}
+    m6 = {(r["seq"], r["arm"]): r for r in rows(os.path.join("posthoc", "m56_ids.csv"))}
+    d6 = float(m6[("camel", "m6_gtmask")]["ID_S"]) - float(r2[("camel", "B0", "orig")]["ID-S"])
+    chk(abs(d6 - 0.160) < 1e-3, "M6 - B0 on camel = +0.160 (got %+.3f)" % d6)
+
+    # ---- revision: second backbone (Table 13) ----
+    w = {(r["set"], r["sigma"], r["layer"], r["readout"]): r for r in rows(os.path.join("wan", "SUMMARY_cells.csv"))}
+    sel = w[("main", "0.7", "6", "R2_text_C")]
+    chk(abs(float(sel["mean_auroc"]) - 0.936) < 1e-3, "Wan2.1 text cross-attention, centered set = 0.936")
+    selo = w[("offcentre", "0.7", "6", "R2_text_C")]
+    chk(abs(float(selo["mean_auroc"]) - 0.778) < 1e-3 and abs(float(selo["mean_prior"]) - 0.603) < 1e-3,
+        "Wan2.1 off-center: 0.778 vs prior 0.603")
+    txt = open(os.path.join(DATA, "wan", "SUMMARY.txt"), encoding="utf-8").read()
+    chk("PRIMARY R1_mass_U L2+3 sigma0.9: AUROC 0.3308" in txt, "Wan2.1 frozen primary cell (first-frame mass) = 0.331")
+
     print()
     if fails:
         print("RESULT: %d CHECK(S) FAILED" % len(fails))

@@ -1,0 +1,9 @@
+seq,centroid_offset_px,auroc_centered_prior
+bear,17.49,0.809
+camel,4.41,0.938
+cows,4.21,0.962
+dog,13.67,0.829
+elephant,3.99,0.949
+flamingo,8.87,0.909
+goat,4.0,0.953
+rhino,3.46,0.965
