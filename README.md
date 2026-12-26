@@ -1,6 +1,6 @@
 # SAIG: code and result package
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115640.svg)](https://doi.org/10.5281/zenodo.25115640)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25651435.svg)](https://doi.org/10.5281/zenodo.25651435)
 
 Code, frozen protocols, per-run logs and per-sequence numbers for the paper
 
@@ -62,7 +62,7 @@ Experiments use the 480p release of DAVIS-2017 (https://davischallenge.org) only
 
 ## Citation
 
-See `CITATION.cff`. Please cite the archived version: https://doi.org/10.5281/zenodo.25115640 (release v2.0).
+See `CITATION.cff`. Please cite the archived version: https://doi.org/10.5281/zenodo.25651435 (release v2.1). All versions: https://doi.org/10.5281/zenodo.25115639; release v2.0: https://doi.org/10.5281/zenodo.25115640.
 
 ## License
 
