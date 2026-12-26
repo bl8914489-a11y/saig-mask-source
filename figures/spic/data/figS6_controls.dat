@@ -1,0 +1,8 @@
+# source: Supplementary Table S7 (A800, 3 sequences). x: 0 B0, 1 attention gate, 2 prior gate, 3 M5 no mask, 4 M6 GT mask, 5 M3 refined
+x camel dog flamingo mean
+0 0.22 0.542 0.832 0.5313
+1 0.927 0.747 0.932 0.8687
+2 0.721 0.7 0.905 0.7753
+3 0.038 0.011 0.061 0.0367
+4 0.38 0.535 0.835 0.5833
+5 0.143 0.501 0.743 0.4623

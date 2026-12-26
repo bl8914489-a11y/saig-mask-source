@@ -1,0 +1,6 @@
+# source: Supplementary Table S4 (alpha sweep). cols: alpha, ID-S camel dog flamingo, Sem-T camel dog flamingo
+alpha ids_camel ids_dog ids_flamingo sem_camel sem_dog sem_flamingo
+0.3 0.845 0.705 0.924 0.29 0.25 0.256
+0.5 0.919 0.754 0.93 0.288 0.246 0.255
+0.7 0.94 0.789 0.932 0.287 0.246 0.255
+# B0 (no gate): ID-S camel 0.390 dog 0.433 flamingo 0.785; Sem-T camel 0.3075 dog 0.2644 flamingo 0.2661

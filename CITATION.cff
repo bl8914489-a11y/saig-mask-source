@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the result tables, please cite the archived version of this repository."
-title: "SAIG: code and result package for \"Early-layer first-frame attention mass does not select the edit target in FADE\""
+title: "SAIG: code and result package for \"Center bias confounds attention-derived edit masks in training-free video editing: a position-controlled audit\""
 abstract: >-
   Code, frozen protocols, per-run logs and per-sequence result tables for a controlled
   mask-provenance study of training-free video editing. Only the preservation-mask source of
@@ -8,9 +8,9 @@ abstract: >-
   early-layer first-frame attention mass, and a parameter-free centered Gaussian prior, also in
   shifted copies. A second backbone (Wan2.1-T2V-1.3B) is read out under a second frozen protocol.
   A GPU-free script recomputes the reported numbers.
-version: "2.0"
+version: "2.1"
 doi: "10.5281/zenodo.25115640"
-date-released: "2026-12-12"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/bl8914489-a11y/saig-mask-source"
 type: software

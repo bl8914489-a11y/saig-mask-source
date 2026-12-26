@@ -1,0 +1,5 @@
+i label auroc col
+1 "First-frame mass\n(Wan2.1)" 0.331 3
+2 "First-frame mass\n(CogVideoX-5b gate)" 0.617 2
+3 "Cross-attention\n(Wan2.1)" 0.936 4
+4 "Centered prior\n(no model)" 0.914 1

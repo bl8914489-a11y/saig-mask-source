@@ -1,0 +1,7 @@
+set,cmp,n,mean_diff,pos,wilcoxon_p,sign_p
+off,wan_R2-wan_prior,8,0.175,7,0.0781,0.0703
+off,wan_R1-wan_prior,8,-0.2368,1,0.0234,0.0703
+off,cog_gate-cog_prior,8,-0.1168,2,0.1094,0.2891
+main,wan_R2-wan_prior,8,0.0218,5,0.6406,0.7266
+main,wan_R1-wan_prior,8,-0.5835,0,0.0078,0.0078
+main,cog_gate-cog_prior,8,-0.2973,0,0.0078,0.0078

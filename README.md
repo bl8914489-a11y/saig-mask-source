@@ -7,6 +7,8 @@ Code, frozen protocols, per-run logs and per-sequence numbers for the paper
 > **Early-layer first-frame attention mass does not select the edit target in FADE: a controlled mask-provenance study of training-free video editing with a positional-prior control**
 > Kun Zhi, Linchun Bao, Jin-whan Kim. Manuscript submitted to the *Journal of Electronic Imaging* (SPIE).
 
+**Version 2.1 (2026-12-26)** adds the files behind the revised, full-length manuscript *Center bias confounds attention-derived edit masks in training-free video editing: a position-controlled audit* (Kun Zhi, Linchun Bao, Jin-whan Kim; submitted to *Signal Processing: Image Communication*): `data/spic_analysis/` (16-sequence position table, crossover offset with bootstrap, leave-one-out, Theil–Sen and permutation checks, map–prior decoupling, subject-area covariate, exact paired tests with Holm correction, Wan2.1 off-center multiplicity), `code/spic_analysis/` (scripts that compute them from the v2.0 files) and `figures/spic/` (gnuplot scripts and data for Figures 2–4 and S1–S8, Inkscape SVG sources of Figures 1 and 5). No result value of v2.0 changed; see `CHANGES_v2.1.md`. Arm names: B1-gate = attention gate, B1-center = prior gate in the SPIC manuscript.
+
 The study replaces only the mask source of the training-free video editor FADE (CogVideoX-5b backbone) with a gate built from early-layer first-frame attention mass (g_id), fixes the pass lines before the runs, and compares the gate with a parameter-free centered Gaussian prior, also in shifted copies. The result is negative, and this repository is organized so that every number in the paper can be traced to a file here.
 
 ## Headline numbers (all recomputed by `verify_numbers.py`)
