@@ -1,0 +1,4 @@
+source,prior,crossover_px,ci_lo,ci_hi,frac_in_range
+wan_R2,wan_prior,6.7,-1.2,13.3,0.96
+wan_R1,wan_prior,43.4,34.0,74.4,0.273
+cog_gate,cog_prior,41.1,30.7,93.3,0.419

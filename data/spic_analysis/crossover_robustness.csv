@@ -1,0 +1,4 @@
+source,d_ls,loo_min,loo_max,d_theilsen,margin_slope,p_perm_slope,d_frac_halfdiag
+wan_R2,6.7,4.5,7.6,9.0,0.0086,0.0068,0.123
+wan_R1,43.4,38.1,48.1,46.0,0.0163,0.0003,0.802
+cog_gate,41.1,35.5,51.9,45.9,0.009,0.0008,0.76

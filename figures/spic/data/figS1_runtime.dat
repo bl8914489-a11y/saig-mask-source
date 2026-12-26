@@ -1,0 +1,10 @@
+# source: Supplementary Table S2 (B0 wall-clock, s); rows top-to-bottom as in the table
+i seq mask obj style ratio
+8 bear 2341 1038 1041 2.3
+7 camel 1463 1054 1062 1.4
+6 cows 2051 1057 1053 1.9
+5 dog 1603 1051 1046 1.5
+4 elephant 3097 1049 1043 3.0
+3 flamingo 2027 1012 1046 2.0
+2 goat 3362 1046 1015 3.2
+1 rhino 3846 1035 1042 3.7

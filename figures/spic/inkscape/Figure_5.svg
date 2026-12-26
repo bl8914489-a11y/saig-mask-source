@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Figure 5, SAIG SPIC: frames at t = 6 s, panels cut unchanged from the lossless qualitative grid (figures_TVC/Fig5.tif). Edit in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="165mm" height="135.00mm" viewBox="0 0 165 135.00"><rect width="165" height="135.00" fill="#fff"/><text x="44.599999999999994" y="4.8" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:bold;fill:#000;text-anchor:middle;">B0 (external mask)</text>
+<image x="21.00" y="7.00" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/camel_B0.jpg"/>
+<image x="21.00" y="39.18" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/dog_B0.jpg"/>
+<image x="21.00" y="71.35" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/goat_B0.jpg"/>
+<image x="21.00" y="103.53" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/elephant_B0.jpg"/>
+<text x="93.0" y="4.8" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:bold;fill:#000;text-anchor:middle;">Attention gate (first-frame mass)</text>
+<image x="69.40" y="7.00" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/camel_gate.jpg"/>
+<image x="69.40" y="39.18" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/dog_gate.jpg"/>
+<image x="69.40" y="71.35" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/goat_gate.jpg"/>
+<image x="69.40" y="103.53" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/elephant_gate.jpg"/>
+<text x="141.4" y="4.8" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:bold;fill:#000;text-anchor:middle;">Prior gate (centered Gaussian)</text>
+<image x="117.80" y="7.00" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/camel_prior.jpg"/>
+<image x="117.80" y="39.18" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/dog_prior.jpg"/>
+<image x="117.80" y="71.35" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/goat_prior.jpg"/>
+<image x="117.80" y="103.53" width="47.20" height="30.98" preserveAspectRatio="none" xlink:href="fig5_panels/elephant_prior.jpg"/>
+<text x="19.5" y="21.888089528377293" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:normal;fill:#000;text-anchor:end;">camel</text>
+<text x="19.5" y="25.488089528377294" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.47px;font-weight:normal;fill:#4D4D4D;text-anchor:end;">→ horse</text>
+<text x="19.5" y="54.064268585131884" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:normal;fill:#000;text-anchor:end;">dog</text>
+<text x="19.5" y="57.664268585131886" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.47px;font-weight:normal;fill:#4D4D4D;text-anchor:end;">→ wolf</text>
+<text x="19.5" y="86.24044764188649" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:normal;fill:#000;text-anchor:end;">goat</text>
+<text x="19.5" y="89.84044764188648" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.47px;font-weight:normal;fill:#4D4D4D;text-anchor:end;">→ sheep</text>
+<text x="19.5" y="118.41662669864108" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.82px;font-weight:normal;fill:#000;text-anchor:end;">elephant</text>
+<text x="19.5" y="122.01662669864108" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.47px;font-weight:normal;fill:#4D4D4D;text-anchor:end;">→ rhinoceros</text></svg>

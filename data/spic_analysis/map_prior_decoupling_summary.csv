@@ -1,0 +1,4 @@
+source,n,mean_r_centered,mean_r_offcenter,spearman_rho,p
+cog_gate,8,0.398,,0.667,0.071
+wan_R1,16,-0.271,-0.248,0.221,0.4117
+wan_R2,16,0.582,0.266,-0.776,0.0004

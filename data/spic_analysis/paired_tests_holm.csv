@@ -1,0 +1,11 @@
+name,n,mean_diff,pos,sign_p,wilcoxon_p,perm_p,cohen_dz,holm_wilcoxon
+AUROC gate - prior (main 8),8,-0.2973,0,0.0078,0.0078,0.0078,-4.46,0.078
+ID-S gate - B0,8,0.3969,8,0.0078,0.0078,0.0078,1.7,0.078
+ID-S prior - B0,8,0.3234,8,0.0078,0.0078,0.0078,1.72,0.078
+ID-S gate - prior,8,0.0735,7,0.0703,0.0156,0.0156,1.18,0.078
+CLIP target-source (frame): B0 - gate,8,0.0359,8,0.0078,0.0078,0.0078,1.44,0.078
+CLIP target-source (frame): B0 - prior,8,0.0284,8,0.0078,0.0078,0.0078,1.4,0.078
+crop CLIP target: B0 - source,8,0.0346,8,0.0078,0.0078,0.0078,2.2,0.078
+crop CLIP target: centre - source,8,0.0086,7,0.0703,0.0234,0.0234,1.06,0.078
+crop CLIP target: gate - source,8,0.0075,6,0.2891,0.0781,0.0625,0.87,0.0781
+crop CLIP target: B0 - gate,8,0.0271,8,0.0078,0.0078,0.0078,3.07,0.078
