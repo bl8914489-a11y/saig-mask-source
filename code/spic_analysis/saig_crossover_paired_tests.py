@@ -44,8 +44,8 @@ R5=pd.read_csv("data/spic_analysis/r5_paired_tests.csv")
 from statsmodels.stats.multitest import multipletests
 R5["holm_wilcoxon"]=multipletests(R5.wilcoxon_p,method="holm")[1].round(4)
 print(R5[["name","wilcoxon_p","holm_wilcoxon"]].to_string(index=False))
-os.makedirs("prl_analysis",exist_ok=True)
-X.to_csv("prl_analysis/crossover_bootstrap.csv",index=False); P.to_csv("prl_analysis/offcentre_paired.csv",index=False); R5.to_csv("prl_analysis/paired_tests_holm.csv",index=False)
+os.makedirs("analysis_out",exist_ok=True)
+X.to_csv("analysis_out/crossover_bootstrap.csv",index=False); P.to_csv("analysis_out/offcentre_paired.csv",index=False); R5.to_csv("analysis_out/paired_tests_holm.csv",index=False)
 
 # ----- cell -----
 print(T.groupby("set")[["offset","cog_gate","cog_prior","wan_prior","wan_R1","wan_R2"]].agg(["mean","min","max"]).round(3).T.to_string())
@@ -59,7 +59,7 @@ except (KeyError, OSError):
     apply_figure_style = set_frame = panel_letter = goodness_arrow = check_figure = render_check = panel_crops = lambda *a, **k: {}
 import matplotlib.pyplot as plt, numpy as np, pandas as pd
 T=pd.read_csv("data/spic_analysis/r5_position_table.csv")
-X=pd.read_csv("prl_analysis/crossover_bootstrap.csv")
+X=pd.read_csv("analysis_out/crossover_bootstrap.csv")
 apply_figure_style(sizes=(8,7,7))
 src=[("cog_prior","Centered prior (CogVideoX grid)","#6B6B6B","s","-"),
      ("cog_gate","First-frame mass, CogVideoX-5b","#C2185B","o","--"),
@@ -100,9 +100,9 @@ h,l=a1.get_legend_handles_labels()
 fig.legend(h,l,loc="lower center",ncol=2,bbox_to_anchor=(0.5,-0.13),fontsize=7)
 panel_letter(a1,"a"); panel_letter(a2,"b")
 fig.tight_layout()
-os.makedirs("prl_figs",exist_ok=True)
-fig.savefig("prl_figs/Fig2_position.pdf")
-check_figure(fig,"prl_figs/Fig2_position.pdf",final_width_in=7.2,min_pt=7)
+os.makedirs("draft_figs",exist_ok=True)
+fig.savefig("draft_figs/Fig2_position.pdf")
+check_figure(fig,"draft_figs/Fig2_position.pdf",final_width_in=7.2,min_pt=7)
 plt.close(fig)
 
 # ----- cell -----
@@ -140,8 +140,8 @@ h,l=a1.get_legend_handles_labels()
 fig.legend(h,l,loc="lower center",ncol=2,bbox_to_anchor=(0.5,-0.14),fontsize=7)
 panel_letter(a1,"a"); panel_letter(a2,"b")
 fig.tight_layout(w_pad=2.5)
-fig.savefig("prl_figs/Fig2_position.pdf")
-check_figure(fig,"prl_figs/Fig2_position.pdf",final_width_in=7.2,min_pt=7)
+fig.savefig("draft_figs/Fig2_position.pdf")
+check_figure(fig,"draft_figs/Fig2_position.pdf",final_width_in=7.2,min_pt=7)
 plt.close(fig)
 
 # ----- cell -----
@@ -174,8 +174,8 @@ a2.set_xlim(-1,46); a2.set_ylim(-0.98,0.55)
 a2.set_xlabel("Subject offset from center (px)"); a2.set_ylabel("Margin over prior")
 a2.set_title("Moving the subject separates the read-outs")
 fig.tight_layout(w_pad=2)
-fig.savefig("prl_figs/Graphical_abstract.pdf")
-check_figure(fig,"prl_figs/Graphical_abstract.pdf",final_width_in=6.6,min_pt=7)
+fig.savefig("draft_figs/Graphical_abstract.pdf")
+check_figure(fig,"draft_figs/Graphical_abstract.pdf",final_width_in=6.6,min_pt=7)
 plt.close(fig)
 
 # ----- cell -----
@@ -205,6 +205,6 @@ a2.set_xlim(-1,46); a2.set_ylim(-0.98,0.55)
 a2.set_xlabel("Subject offset from center (px)"); a2.set_ylabel("Margin over prior")
 a2.set_title("Moving the subject separates the read-outs")
 fig.tight_layout(w_pad=2)
-fig.savefig("prl_figs/Graphical_abstract.pdf")
-check_figure(fig,"prl_figs/Graphical_abstract.pdf",final_width_in=6.6,min_pt=7)
+fig.savefig("draft_figs/Graphical_abstract.pdf")
+check_figure(fig,"draft_figs/Graphical_abstract.pdf",final_width_in=6.6,min_pt=7)
 plt.close(fig)
