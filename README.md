@@ -4,8 +4,10 @@
 
 Code, frozen protocols, per-run logs and per-sequence numbers for the paper
 
-> **Early-layer first-frame attention mass does not select the edit target in FADE: a controlled mask-provenance study of training-free video editing with a positional-prior control**
-> Kun Zhi, Linchun Bao, Jin-whan Kim. Manuscript submitted to the *Journal of Electronic Imaging* (SPIE).
+> **Center bias confounds attention-derived edit masks in training-free video editing: a position-controlled audit**
+> Kun Zhi, Linchun Bao, Jin-whan Kim. Manuscript submitted to *Signal Processing: Image Communication*.
+
+Release v2.0 accompanied an earlier version of the manuscript; its per-sequence files are kept unchanged here and are used by the current one.
 
 **Version 2.1 (2026-12-26)** adds the files behind the revised, full-length manuscript *Center bias confounds attention-derived edit masks in training-free video editing: a position-controlled audit* (Kun Zhi, Linchun Bao, Jin-whan Kim; submitted to *Signal Processing: Image Communication*): `data/spic_analysis/` (16-sequence position table, crossover offset with bootstrap, leave-one-out, Theil–Sen and permutation checks, map–prior decoupling, subject-area covariate, exact paired tests with Holm correction, Wan2.1 off-center multiplicity), `code/spic_analysis/` (scripts that compute them from the v2.0 files) and `figures/spic/` (gnuplot scripts and data for Figures 2–4 and S1–S8, Inkscape SVG layout sources of Figures 1 and 5; `final/` holds the submitted figure files, Figures 1 and 5 and the graphical abstract redrawn in Figma). No result value of v2.0 changed; see `CHANGES_v2.1.md`. Arm names: B1-gate = attention gate, B1-center = prior gate in the SPIC manuscript.
 
@@ -39,12 +41,12 @@ The gate raises identity similarity because it suppresses the edit, not because 
 | `code/eval/` | gate metric (AUROC, null models), ID-S / Sem-T, subject-crop CLIP, net change, pixel agreement, sweeps, bootstrap intervals |
 | `code/seed_repeat/` | bear rerun and three-seed repeat (scheduler, seeded inversion, metrics, environment record) |
 | `code/wan/` | second backbone (Wan2.1-T2V-1.3B) read-out under the second frozen protocol |
-| `code/figures/` | scripts that draw Figs. 1–12 of the paper from the CSVs |
-| `data/` | per-sequence tables of the main study; `data/posthoc/` revision experiments; `data/wan/` second backbone; `data/figures/` inputs of the figure scripts |
+| `data/` | per-sequence tables of the main study; `data/posthoc/` revision experiments; `data/wan/` second backbone; `data/spic_analysis/` analyses added for the current manuscript |
 | `gid/` | g_id arrays (`saig_out/*_gid.npy`, 13 × 1350) and 60 × 90 gate maps (`masks/gid_*.npy`), including the centered Gaussian, the off-center set and the seed repeats |
 | `logs/` | `runlog_b0.csv`, `runlog_b1.csv` (main runs), `runlog_r2.csv` (bear rerun and seed repeats), `env.txt`, `pip_freeze.txt`, `wan/` |
 | `protocol/` | `FREEZE_v3.json`, the second frozen protocol (Table 20 of the paper); the first protocol is Table 2 of the paper |
-| `figures/` | Figs. 1–12 as submitted (PDF) |
+| `figures/spic/` | figure sources (gnuplot scripts and data, Inkscape layouts) and `final/`, the figure files as submitted |
+| `code/spic_analysis/` | crossover, robustness, decoupling and paired-test analyses of the current manuscript |
 | `docs/` | `REPRODUCE.md` (how to rerun), `DATA.md` (the separately released video bundle) |
 
 `data/README.md` maps every table and figure of the paper to its file.

@@ -8,6 +8,6 @@
 | `eval/` | `auroc_gid.py` (gate metric and null models), `m1_auroc.py` (42-layer read-out), `m2_auroc.py`, `m2_recheck.py` (off-center set), `sweep108.py` (108-cell sweep), `metrics_compare.py` (ID-S, Sem-T), `m6.py` (subject-crop CLIP, net change), `netchange_per_t.py`, `edit_magnitude.py`, `pixel_compare.py`, `paper_per_t.py`, `pixel_per_t.py`, `ci_table.py`, `bootstrap_ci.py`, `make_tables.py` |
 | `seed_repeat/` | bear rerun and three inversion seeds: `prep_a800.sh`, `run_a800.sh`, `r2_sched.py`, `inv_r2.py`, `metrics_r2.py`, `env_a800.sh` |
 | `wan/` | second backbone: `run_wan.sh`, `wan_gate.py`, `wan_summary.py`, `FREEZE_v3.json` (identical to `protocol/FREEZE_v3.json`) |
-| `figures/` | `make_figures_jei.py` (Figs. 1–4, 6–12), `make_fig5_jei.py` (Fig. 5) |
+| `spic_analysis/` | analyses of the current manuscript; see `spic_analysis/README.md` |
 
 Paths are placeholders (`<FADE>`, `<DATA>`, `<MODEL>`, `<OUT>`, `<HOME>`, `<REPO>`); see `docs/REPRODUCE.md`.

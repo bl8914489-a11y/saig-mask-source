@@ -2,7 +2,7 @@
 
 Every number in the paper comes from a file in this folder, in `gid/` or in `logs/`.
 `verify_numbers.py` (repository root) re-reads them and checks the values printed in the paper.
-Table and figure numbers refer to the version submitted to the *Journal of Electronic Imaging*.
+Table and figure numbers below refer to the earlier (v2.0) version of the manuscript; the analyses added for the current manuscript are in `spic_analysis/`.
 
 ## Where each table and figure comes from
 
