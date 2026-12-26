@@ -99,10 +99,7 @@ The runner prints the SHA-256 of `FREEZE_v3.json` first; it must be `a1724fb097e
 
 ## 6. Figures
 
-```bash
-python code/figures/make_figures_jei.py out_figs          # Figs. 1-4 and 6-12 from data/
-python code/figures/make_fig5_jei.py Fig5.tif out_figs     # Fig. 5 from the lossless frame composite
-```
+The manuscript's Figures 2–4 and S1–S8 are drawn by the gnuplot scripts in `figures/spic/gnuplot/` from the data files in `figures/spic/data/` (from `figures/spic/`: `mkdir -p out/supp && gnuplot gnuplot/<script>.gp`). The submitted figure files are in `figures/spic/final/`.
 
 ## 7. Six reproducibility pitfalls (Appendix A of the paper)
 
